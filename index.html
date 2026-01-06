@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Cookie Greeting</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #greeting {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        #nameForm {
+            margin-top: 20px;
+        }
+
+        input[name="username"] {
+            padding: 5px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 5px 10px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="greeting">Welcome!</div>
+
+    <div id="nameForm">
+        <p>Please enter your name:</p>
+        <input type="text" id="nameInput" name="username" placeholder="Your name" />
+        <button id="saveName">Save Name</button>
+    </div>
+
+
+    <script>
+
+        function getCookie(name) {
+            const cookies = document.cookie.split("; ");
+            for (let c of cookies) {
+                const [key, value] = c.split("=");
+                if (key == name) return value;
+            }
+            return null;
+        }
+
+        // Check if a username cookie already exists
+        const savedName = getCookie("username");
+        const greetingDiv = document.getElementById("greeting");
+        const formDiv = document.getElementById("nameForm");
+
+        if (savedName) {
+            // if name found, greet the user and hide the form
+            greetingDiv.textContent = "Welcome back, " + savedName + "!";
+            formDiv.style.display = "none";
+        }
+
+        document.getElementById('saveName').addEventListener('click', () => {
+            const nameValue = document.getElementById('nameInput').value;
+            if (nameValue) {
+                const expiry = new Date();
+                expiry.setTime(expiry.getTime + 30 * 24 * 60 * 60 * 1000); // 30 days from now
+                document.cookie = "username=" + encodeURIComponent(nameValue) + ";" +
+                    "expires=" + expiry.toUTCString() + ";path=/";
+            }
+            greetingDiv.textContent = "Hello " + nameValue + "! Nice to meet you.";
+            formDiv.style.display = 'none';
+
+        })
+
+        let visitCount = getCookie('visitCount');
+
+        if (visitCount) {
+            visitCount = parseInt(visitCount) + 1;
+            document.cookie = "visitCount=" + encodeURIComponent(visitCount) + ";"
+            alert("This is your visit number " + visitCount + "!");
+        } else {
+            visitCount = 1;
+            document.cookie = "visitCount=" + encodeURIComponent(visitCount) + ";"
+            alert("Welcome! This is your first visit.");
+        }
+
+    </script>
+
+</body>
+
+</html>
